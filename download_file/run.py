@@ -3,7 +3,7 @@
 # dependencies = ["requests"]
 # ///
 
-"""Download one file attached to a Symphony ticket into the run's temp directory.
+"""Download one file attached to a Symphony ticket into the run's output directory.
 
 The download endpoint returns the file's bytes but not its metadata, so the
 local name is derived from the stored name: Symphony prefixes the sanitised
@@ -79,7 +79,11 @@ def main() -> None:
         )
 
     filename = _filename(stored_name)
-    output_dir = pathlib.Path(os.environ["STAVROBOT_TEMP_DIR"])
+    # Older runners only have one per-run directory, which STAVROBOT_TEMP_DIR
+    # names; newer ones scan STAVROBOT_OUTPUT_DIR for files to return.
+    output_dir = pathlib.Path(
+        os.environ.get("STAVROBOT_OUTPUT_DIR") or os.environ["STAVROBOT_TEMP_DIR"]
+    )
     (output_dir / filename).write_bytes(content)
     json.dump({"file": filename, "size": len(content)}, sys.stdout)
 

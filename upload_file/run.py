@@ -24,17 +24,21 @@ from symphony import ToolError
 
 
 def _local_path(value: str) -> pathlib.Path:
-    """Resolve a materialised input file and keep it inside the run's directory.
+    """Resolve a materialised input file and keep it inside the run's input directory.
 
-    The runtime writes file parameters into STAVROBOT_TEMP_DIR, but the path
-    reaches the tool as a plain string. Without this containment check a caller
-    could ask the tool to read config.json, which holds the API token, and send
-    it to the tracker.
+    Runners that have separate input and output directories write file
+    parameters into STAVROBOT_INPUT_DIR; older ones share one directory and only
+    set STAVROBOT_TEMP_DIR, so that is the fallback. The path reaches the tool
+    as a plain string, so without this containment check a caller could ask the
+    tool to read config.json, which holds the API token, and send it to the
+    tracker.
     """
-    temp_dir = pathlib.Path(os.environ["STAVROBOT_TEMP_DIR"]).resolve()
+    input_dir = pathlib.Path(
+        os.environ.get("STAVROBOT_INPUT_DIR") or os.environ["STAVROBOT_TEMP_DIR"]
+    ).resolve()
     path = pathlib.Path(value).resolve()
-    if not path.is_relative_to(temp_dir):
-        raise ToolError("The file must be inside the run's temporary directory.")
+    if not path.is_relative_to(input_dir):
+        raise ToolError("The file must be inside the run's input directory.")
     return path
 
 
