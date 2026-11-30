@@ -1,0 +1,15 @@
+{
+  "name": "rename_project",
+  "description": "Rename a managed project's display label. The repo URL identifies the entry and never changes, and existing tickets are not affected.",
+  "entrypoint": "run.py",
+  "parameters": {
+    "repo_url": {
+      "type": "string",
+      "description": "The stored repo URL of the project to rename, as returned by list_projects. Required."
+    },
+    "name": {
+      "type": "string",
+      "description": "The new display name. Required."
+    }
+  }
+}

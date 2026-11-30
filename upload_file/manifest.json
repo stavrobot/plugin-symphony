@@ -1,0 +1,19 @@
+{
+  "name": "upload_file",
+  "description": "Upload one file to a Draft ticket's description. To attach files, create the ticket without start, upload each file, then use start_ticket; a started ticket refuses files with 409. Returns the stored file entry.",
+  "entrypoint": "run.py",
+  "parameters": {
+    "ticket_id": {
+      "type": "string",
+      "description": "The ticket to attach the file to, such as \"SYM-7\". It must be a Draft. Required."
+    },
+    "file": {
+      "type": "file",
+      "description": "The file to upload. Required."
+    },
+    "name": {
+      "type": "string",
+      "description": "Optional name to store the file under. Defaults to the file's own name."
+    }
+  }
+}

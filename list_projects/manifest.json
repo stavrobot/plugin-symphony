@@ -1,0 +1,6 @@
+{
+  "name": "list_projects",
+  "description": "List the projects (repositories) managed on the Symphony instance. Tickets store their own repository string, so this list is a convenience, not a constraint.",
+  "entrypoint": "run.py",
+  "parameters": {}
+}

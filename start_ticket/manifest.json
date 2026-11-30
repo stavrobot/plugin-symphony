@@ -1,0 +1,11 @@
+{
+  "name": "start_ticket",
+  "description": "Start a Draft Symphony ticket, moving it to In Progress and handing it to the agent. Only start when the ticket's allowed_actions includes start. Returns the updated ticket.",
+  "entrypoint": "run.py",
+  "parameters": {
+    "ticket_id": {
+      "type": "string",
+      "description": "The ticket id, such as SYM-7."
+    }
+  }
+}

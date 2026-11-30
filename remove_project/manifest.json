@@ -1,0 +1,11 @@
+{
+  "name": "remove_project",
+  "description": "Remove a project from the managed list. Tickets that use it are not changed, and an unknown repo URL is a no-op.",
+  "entrypoint": "run.py",
+  "parameters": {
+    "repo_url": {
+      "type": "string",
+      "description": "The stored repo URL of the project to remove, as returned by list_projects. Required."
+    }
+  }
+}

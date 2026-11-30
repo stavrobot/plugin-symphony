@@ -1,0 +1,27 @@
+{
+  "name": "create_ticket",
+  "description": "Create a Symphony ticket as a Draft, or start it immediately with start=true. Title is always required even though the server may replace it with one of its own when automatic titles are enabled. Description is the task the agent will do. To attach files, leave start false, upload them with the file tools, then call start_ticket. The returned ticket's allowed_actions is the authority on what can be done next.",
+  "entrypoint": "run.py",
+  "parameters": {
+    "description": {
+      "type": "string",
+      "description": "The task for the agent. Required."
+    },
+    "title": {
+      "type": "string",
+      "description": "A short ticket title. Always required, although the server may replace it when automatic titles are configured."
+    },
+    "repo_url": {
+      "type": "string",
+      "description": "Repository URL, as an owner/name shorthand or a clone URL. Optional for a Draft, but required to start the ticket (start=true or start_ticket later)."
+    },
+    "model": {
+      "type": "string",
+      "description": "Optional model alias from list_models. Omit it for the agent's default."
+    },
+    "start": {
+      "type": "boolean",
+      "description": "Optional. Start the ticket immediately instead of leaving it a Draft. Defaults to false."
+    }
+  }
+}

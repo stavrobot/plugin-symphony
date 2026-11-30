@@ -1,0 +1,15 @@
+{
+  "name": "add_project",
+  "description": "Add a project (repository) to the Symphony instance's managed list. Adding an existing repo URL is a no-op that keeps the original name.",
+  "entrypoint": "run.py",
+  "parameters": {
+    "repo_url": {
+      "type": "string",
+      "description": "The project's clone URL or owner/name shorthand, exactly as tickets store it. Required."
+    },
+    "name": {
+      "type": "string",
+      "description": "Optional display name. When omitted, Symphony derives one from the repo URL."
+    }
+  }
+}

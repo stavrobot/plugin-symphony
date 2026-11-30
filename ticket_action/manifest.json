@@ -1,0 +1,15 @@
+{
+  "name": "ticket_action",
+  "description": "Apply a state action to a Symphony ticket. The actions are stop, needs_input, qa, done and reopen. Only use an action listed in the ticket's allowed_actions; an action that is not allowed in the current state answers 409 with the list that is. Returns the updated ticket.",
+  "entrypoint": "run.py",
+  "parameters": {
+    "ticket_id": {
+      "type": "string",
+      "description": "The ticket id, such as SYM-7."
+    },
+    "action": {
+      "type": "string",
+      "description": "The action to apply: stop, needs_input, qa, done or reopen."
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "list_tickets",
+  "description": "List Symphony ticket summaries, newest updated first. Both filters are optional: state limits the list to one state, and updated_since limits it to tickets updated after an ISO-8601 timestamp. Each ticket's allowed_actions is the authority on what can be done with it.",
+  "entrypoint": "run.py",
+  "parameters": {
+    "state": {
+      "type": "string",
+      "description": "Optional state filter: Draft, In Progress, Needs Input, QA or Done."
+    },
+    "updated_since": {
+      "type": "string",
+      "description": "Optional ISO-8601 timestamp. Only tickets whose updated_at is strictly after it are returned, so poll with the largest updated_at you have already seen."
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "get_ticket",
+  "description": "Get one Symphony ticket without its full comment list, plus polling helpers. new_comments holds only the comments after after_comment_id (all comments when it is omitted), and last_comment_id is the newest comment on the ticket. turn_ready is true when the state is Needs Input or QA and a new agent comment ends the turn; act only then. Move your cursor only when turn_ready is true: then pass this last_comment_id as after_comment_id on later polls. While turn_ready is false, keep passing your previous cursor, because the agent's reply can appear before the state changes. After add_comment, use the id it returns as the new cursor. If after_comment_id is not on the ticket, this fails instead of returning every comment. The ticket's allowed_actions is the authority on what can be done with it.",
+  "entrypoint": "run.py",
+  "parameters": {
+    "ticket_id": {
+      "type": "string",
+      "description": "The ticket id, such as SYM-7."
+    },
+    "after_comment_id": {
+      "type": "string",
+      "description": "Optional comment cursor: the last_comment_id from the last get_ticket response where turn_ready was true, or the id returned by add_comment. Omit it on the first poll."
+    }
+  }
+}

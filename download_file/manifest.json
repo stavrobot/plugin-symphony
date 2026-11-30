@@ -1,0 +1,15 @@
+{
+  "name": "download_file",
+  "description": "Download one file attached to a ticket or one of its comments into the run's output directory. Returns the local file name and its size.",
+  "entrypoint": "run.py",
+  "parameters": {
+    "ticket_id": {
+      "type": "string",
+      "description": "The ticket that has the file, such as \"SYM-7\". Required."
+    },
+    "name": {
+      "type": "string",
+      "description": "The stored name from the ticket's files entry (its \"name\" field), not original_name. Required."
+    }
+  }
+}

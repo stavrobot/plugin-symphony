@@ -1,0 +1,6 @@
+{
+  "name": "list_models",
+  "description": "List the model aliases configured on the Symphony instance. Use one of these as the model when creating or editing a ticket, or omit it for the agent's default.",
+  "entrypoint": "run.py",
+  "parameters": {}
+}

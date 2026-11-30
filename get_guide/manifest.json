@@ -1,0 +1,6 @@
+{
+  "name": "get_guide",
+  "description": "Fetch Symphony's agent API guide, the authoritative Markdown reference for the API's endpoints, ticket fields, states, polling rules and error shape.",
+  "entrypoint": "run.py",
+  "parameters": {}
+}

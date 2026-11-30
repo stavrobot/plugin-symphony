@@ -1,0 +1,18 @@
+{
+  "name": "symphony",
+  "description": "A plugin for the Symphony autonomous coding-agent ticket tracker.",
+  "summary": "Create and manage coding-agent tickets",
+  "config": {
+    "base_url": {
+      "required": true,
+      "type": "text",
+      "description": "Base URL of your Symphony instance, such as https://symphony.example.com. Do not include /api/v1."
+    },
+    "api_token": {
+      "required": true,
+      "type": "secret",
+      "description": "Bearer token for the Symphony agent API. It is the webui.api_token value from the instance's config.yaml."
+    }
+  },
+  "instructions": "Set base_url to the web UI address of your Symphony instance (for example https://symphony.example.com) and api_token to the instance's webui.api_token. The instance must be reachable from Stavrobot, and the token is a secret that can create, edit and start tickets."
+}

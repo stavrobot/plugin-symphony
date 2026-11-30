@@ -1,0 +1,11 @@
+{
+  "name": "delete_ticket",
+  "description": "Delete a Draft Symphony ticket, its text and its uploaded files. A started ticket answers 409. Only delete when the ticket's allowed_actions includes delete.",
+  "entrypoint": "run.py",
+  "parameters": {
+    "ticket_id": {
+      "type": "string",
+      "description": "The ticket id, such as SYM-7."
+    }
+  }
+}
