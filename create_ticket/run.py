@@ -3,7 +3,7 @@
 # dependencies = ["requests"]
 # ///
 
-"""Create a Symphony ticket, optionally starting it straight away."""
+"""Create a Symphony ticket as a Draft."""
 
 import json
 import pathlib
@@ -20,7 +20,10 @@ def main() -> None:
     body = {
         "description": symphony.require_string(params, "description"),
         "title": symphony.require_string(params, "title"),
-        "start": params.get("start", False),
+        # Always a Draft. The tool used to take a start parameter, but starting
+        # runs the coding agent, so it now goes through start_ticket alone,
+        # where the owner approves each ticket.
+        "start": False,
     }
     for field in ("repo_url", "model"):
         value = params.get(field)

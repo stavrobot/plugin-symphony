@@ -1,7 +1,10 @@
 {
   "name": "ticket_action",
-  "description": "Apply a state action to a Symphony ticket. The actions are stop, needs_input, qa, done and reopen. Only use an action listed in the ticket's allowed_actions; an action that is not allowed in the current state answers 409 with the list that is. Returns the updated ticket.",
+  "description": "Apply a state action to a Symphony ticket. The actions are stop, needs_input, qa, done and reopen. Only use an action listed in the ticket's allowed_actions; an action that is not allowed in the current state answers 409 with the list that is. Returns the updated ticket. The owner must approve each action before it runs: a call for an action with no approval does not run and returns a message that tells you to wait for the approval.",
   "entrypoint": "run.py",
+  "approval": {
+    "parameter": "action"
+  },
   "parameters": {
     "ticket_id": {
       "type": "string",

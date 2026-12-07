@@ -1,7 +1,10 @@
 {
   "name": "add_comment",
-  "description": "Post a reply to a Symphony ticket. Comments are accepted only in Needs Input and QA; the API refuses them while the agent is working, and the ticket's allowed_actions is the authority on whether reply is available. To answer question cards, use the browser's layout: for each question you answer, a '> ' line with the question text, a blank line, then the answer as one line, or as '- ' items when choosing several; put any free text last; omit questions you are not answering. Strip '(recommended)' from copied option labels. Replace any '*' you copy from questions or labels with '∗' (U+2217), because a body containing '*Symphony · ' is treated as a bot comment and ignored.",
+  "description": "Post a reply to a Symphony ticket. Comments are accepted only in Needs Input and QA; the API refuses them while the agent is working, and the ticket's allowed_actions is the authority on whether reply is available. To answer question cards, use the browser's layout: for each question you answer, a '> ' line with the question text, a blank line, then the answer as one line, or as '- ' items when choosing several; put any free text last; omit questions you are not answering. Strip '(recommended)' from copied option labels. Replace any '*' you copy from questions or labels with '∗' (U+2217), because a body containing '*Symphony · ' is treated as a bot comment and ignored. The owner must approve replies to each ticket before they are posted: a call for a ticket with no approval does not run and returns a message that tells you to wait for the approval.",
   "entrypoint": "run.py",
+  "approval": {
+    "parameter": "ticket_id"
+  },
   "parameters": {
     "ticket_id": {
       "type": "string",
